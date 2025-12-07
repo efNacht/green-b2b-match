@@ -1422,12 +1422,12 @@ const App = () => {
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-5 md:gap-8 text-center">
           {[
-            { value: platformStats.totalSuppliers.toLocaleString(), label: 'Verified Suppliers', color: colors.secondary },
-            { value: platformStats.activePartnerships.toLocaleString(), label: 'Partnerships', color: '#93c5fd' },
-            { value: `${(platformStats.co2Avoided / 1000).toFixed(1)}K t`, label: 'CO₂ Avoided', color: '#c4b5fd' },
-            { value: `€${(platformStats.spendRedirected / 1000000).toFixed(1)}M`, label: 'Redirected', color: '#fcd34d', hideOnMobile: true },
-            { value: `${platformStats.satisfactionRate}%`, label: 'Satisfaction', color: '#f9a8d4', hideOnMobile: true }
-          ].map((item, i) => (
+  { value: platformStats.totalSuppliers.toLocaleString(), label: 'Verified Suppliers', color: '#eebb90' },
+  { value: platformStats.activePartnerships.toLocaleString(), label: 'Partnerships', color: '#eebb90' },
+  { value: `${(platformStats.co2Avoided / 1000).toFixed(1)}K t`, label: 'CO₂ Avoided', color: '#eebb90' },
+  { value: `€${(platformStats.spendRedirected / 1000000).toFixed(1)}M`, label: 'Redirected', color: '#eebb90', hideOnMobile: true },
+  { value: `${platformStats.satisfactionRate}%`, label: 'Satisfaction', color: '#eebb90', hideOnMobile: true }
+].map((item, i) => (
             <div key={i} className={item.hideOnMobile ? 'hidden md:block' : ''}>
               <p className="text-xl md:text-3xl font-bold" style={{ color: item.color }}>{item.value}</p>
               <p className="text-xs md:text-sm text-white/60 font-medium">{item.label}</p>
