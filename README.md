@@ -1,77 +1,37 @@
 # Green B2B Match
 
-**Sustainable Business Connection Platform**
+Демо-дашборд B2B-платформы, которая подбирает компаниям «зелёных» поставщиков: поиск и фильтры, карточки с оценкой устойчивости, партнёрства, дашборд влияния (CSRD) и сравнение поставщиков. Сделан для выступления на конференции UN PRME (2024).
 
-Demo dashboard for the UN PRME Conference presentation.
+Живая версия: https://green-b2b-match.vercel.app
 
-## 🚀 Quick Deploy to Vercel
+**Это прототип.** Бэкенда нет. Все цифры, оценки, отзывы и партнёрства выдуманы и зашиты в `src/App.jsx`. Названия части компаний настоящие, но данные о них — нет. «AI-подсказки» и «AI Recommendation» — тоже имитация, без модели.
 
-### Option 1: One-Click Deploy (Easiest)
+## Запуск
 
-1. Go to [vercel.com](https://vercel.com)
-2. Sign in with GitHub
-3. Click "Add New Project"
-4. Click "Upload" and drag-drop this entire folder
-5. Click "Deploy"
-6. Done! You'll get a link like: `green-b2b-match.vercel.app`
-
-### Option 2: Via GitHub
-
-1. Create a new repository on GitHub
-2. Upload all these files to the repository
-3. Go to [vercel.com](https://vercel.com)
-4. Click "Import Project"
-5. Select your GitHub repository
-6. Click "Deploy"
-
-## 🛠️ Local Development
+Нужен Node.js 20.19+ или 22.12+ (этого требует Vite 7).
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
+npm run dev      # dev-сервер, http://localhost:5173
+npm run build    # сборка в dist/
+npm run preview  # посмотреть сборку локально
 ```
 
-## 📁 Project Structure
+Хостинг — Vercel, настройки сборки в `vercel.json`.
 
-```
-green-b2b-match/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── App.jsx          # Main dashboard component
-│   ├── main.jsx         # Entry point
-│   └── index.css        # Tailwind styles
-├── index.html
-├── package.json
-├── vite.config.js
-├── tailwind.config.js
-└── postcss.config.js
-```
+## Стек
 
-## ✨ Features
+- React 18, Vite 7
+- Tailwind CSS 3, шрифт Barlow
+- Иконки — lucide-react
 
-- 🔍 Supplier search with AI suggestions
-- 📊 Sustainability scores & certifications
-- 📈 Impact dashboard (CSRD-ready)
-- 🤝 Partnership tracking
-- ⚖️ Supplier comparison
-- 🎯 Behavioral nudging & social proof
+Весь интерфейс — один компонент `src/App.jsx`, стили — Tailwind и `src/index.css`.
 
-## 🎨 Demo Script (2:30)
+## Сценарий демо (2:30)
 
-1. **0:00-0:20**: Show Nudge Banner (social proof)
-2. **0:20-0:50**: Search "organic cotton" + AI suggestion
-3. **0:50-1:10**: Show results with partnership counts
-4. **1:10-1:40**: Click Nordic Sustainable Fibers (score 95)
-5. **1:40-2:00**: Compare Tab with AI recommendation
-6. **2:00-2:30**: Impact Dashboard (CSRD compliance)
-
-## 📧 Contact
-
-Green B2B Match - UN PRME Conference 2024
+1. 0:00–0:20 — баннер с социальным доказательством.
+2. 0:20–0:50 — поиск «organic cotton» и AI-подсказка.
+3. 0:50–1:10 — результаты и число партнёрств.
+4. 1:10–1:40 — карточка Nordic Sustainable Fibers (оценка 95).
+5. 1:40–2:00 — вкладка Compare с рекомендацией.
+6. 2:00–2:30 — Impact Dashboard (готовность к CSRD).
