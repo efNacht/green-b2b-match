@@ -1479,7 +1479,9 @@ const App = () => {
         
         {activeTab === 'search' && (
           <div className="p-4 md:p-6 pb-24 md:pb-6">
-            <SearchPanel />
+            {/* Called as a function, not <SearchPanel />: it is defined inside App, so as a
+                component it would remount on every keystroke and the input would lose focus */}
+            {SearchPanel()}
             <div className="flex justify-between items-center my-4">
               <p className="text-sm md:text-base" style={{ color: colors.textLight }}>
                 <span className="font-semibold" style={{ color: colors.text }}>{filteredSuppliers.length}</span> suppliers found
