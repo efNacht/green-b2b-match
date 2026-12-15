@@ -601,8 +601,11 @@ const App = () => {
           </div>
           
           <div className="hidden md:flex items-center gap-3">
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg text-white/90 hover:bg-white/10 transition-colors">
-              <Bell className="w-5 h-5" />
+            <button
+              aria-label="Notifications, 3 unread"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg text-white/90 hover:bg-white/10 transition-colors focus-visible:outline-white"
+            >
+              <Bell className="w-5 h-5" aria-hidden="true" />
               <span className="bg-rose-400 text-white text-xs px-2 py-0.5 rounded-full font-medium">3</span>
             </button>
             <div className="px-4 py-2 rounded-lg bg-white/10 text-white text-sm font-medium">
@@ -611,8 +614,10 @@ const App = () => {
           </div>
 
           <button 
-            className="md:hidden p-2 rounded-lg bg-white/10"
+            className="md:hidden p-2 rounded-lg bg-white/10 focus-visible:outline-white"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-6 h-6 text-white" /> : <Menu className="w-6 h-6 text-white" />}
           </button>
@@ -637,7 +642,7 @@ const App = () => {
                 <button
                   key={tab.id}
                   onClick={() => { setActiveTab(tab.id); setMobileMenuOpen(false); }}
-                  className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                  className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-all focus-visible:outline-white ${
                     activeTab === tab.id 
                       ? 'bg-white text-gray-800' 
                       : 'bg-white/10 text-white hover:bg-white/20'
@@ -730,11 +735,12 @@ const App = () => {
         style={{ backgroundColor: colors.secondaryLight, borderLeft: `4px solid ${colors.primary}` }}
       >
         <button 
-          onClick={() => setShowNudge(false)} 
+          onClick={() => setShowNudge(false)}
+          aria-label="Dismiss banner"
           className="absolute top-3 right-3 p-1 rounded-full hover:bg-white/50 transition-colors"
           style={{ color: colors.textLight }}
         >
-          <X className="w-4 h-4" />
+          <X className="w-4 h-4" aria-hidden="true" />
         </button>
         <div className="flex items-start gap-3 pr-8">
           <div className="p-2 rounded-full" style={{ backgroundColor: colors.primary }}>
@@ -848,31 +854,48 @@ const App = () => {
   // ============================================
   // SUPPLIER CARD
   // ============================================
-  const SupplierCard = ({ supplier }) => {
+  // rowMate = the card next to this one in the 2-column desktop grid; used to reserve
+  // space for badges the neighbour has, so titles and bottom metrics line up per row.
+  const SupplierCard = ({ supplier, rowMate }) => {
     const scoreStyle = getScoreStyle(supplier.sustainabilityScore);
+    const isTopScore = supplier.sustainabilityScore >= 90;
+    const reserveTrending = !supplier.socialProof.trending && rowMate?.socialProof.trending;
+    const reserveTopBadge = !isTopScore && rowMate?.sustainabilityScore >= 90;
     
     return (
       <div 
-        className={`bg-white rounded-xl shadow-soft border transition-all cursor-pointer card-hover ${
+        role="button"
+        tabIndex={0}
+        aria-label={`View details for ${supplier.name}`}
+        className={`h-full flex flex-col bg-white rounded-xl shadow-soft border transition-all cursor-pointer card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#538786] ${
           supplier.socialProof.trending ? 'ring-2' : ''
         }`}
-        style={{ 
+        style={{
           borderColor: colors.border,
           ringColor: supplier.socialProof.trending ? colors.primary : 'transparent'
         }}
         onClick={() => setSelectedSupplier(supplier)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setSelectedSupplier(supplier);
+          }
+        }}
       >
-        {supplier.socialProof.trending && (
-          <div 
+        {supplier.socialProof.trending ? (
+          <div
             className="text-white text-xs px-4 py-1.5 rounded-t-xl flex items-center gap-1.5 justify-center font-medium"
             style={{ backgroundColor: colors.primary }}
           >
-            <TrendingUp className="w-3.5 h-3.5" />
+            <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Trending in your industry</span>
           </div>
-        )}
-        
-        <div className="p-4 md:p-5">
+        ) : reserveTrending ? (
+          // Same height as the banner above (py-1.5 + text-xs line), desktop only
+          <div className="hidden md:block h-7" aria-hidden="true" />
+        ) : null}
+
+        <div className="p-4 md:p-5 flex flex-col flex-1">
           <div className="flex justify-between items-start gap-3 mb-3">
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
@@ -897,11 +920,11 @@ const App = () => {
               <div className={`score-circle ${scoreStyle.bg} ${scoreStyle.text} border ${scoreStyle.border}`}>
                 {supplier.sustainabilityScore}
               </div>
-              <p className="text-[10px] md:text-xs mt-1 font-medium" style={{ color: colors.textLight }}>Score</p>
+              <p className="text-xs mt-1 font-medium" style={{ color: colors.textLight }}>Score</p>
             </div>
           </div>
 
-          <p className="text-xs md:text-sm mb-3 line-clamp-2" style={{ color: colors.textLight }}>
+          <p className="text-xs md:text-sm mb-3 line-clamp-2 md:min-h-[2.5rem]" style={{ color: colors.textLight }}>
             {supplier.description}
           </p>
 
@@ -927,20 +950,20 @@ const App = () => {
             {supplier.certifications.slice(0, 4).map((cert, i) => (
               <span 
                 key={i} 
-                className="text-[10px] md:text-xs px-2 py-1 rounded-full font-medium"
+                className="text-xs px-2 py-1 rounded-full font-medium"
                 style={{ backgroundColor: `${colors.primary}10`, color: colors.primary }}
               >
                 {cert}
               </span>
             ))}
             {supplier.certifications.length > 4 && (
-              <span className="text-[10px] md:text-xs px-2 py-1" style={{ color: colors.textLight }}>
+              <span className="text-xs px-2 py-1" style={{ color: colors.textLight }}>
                 +{supplier.certifications.length - 4}
               </span>
             )}
           </div>
 
-          <div className="grid grid-cols-3 gap-2 text-center pt-3 border-t" style={{ borderColor: colors.border }}>
+          <div className="mt-auto grid grid-cols-3 gap-2 text-center pt-3 border-t" style={{ borderColor: colors.border }}>
             {[
               { icon: Leaf, value: supplier.co2PerUnit, label: 'kg CO₂', color: colors.primary },
               { icon: Droplets, value: supplier.waterUsage, label: 'L water', color: '#3b82f6' },
@@ -951,18 +974,21 @@ const App = () => {
                   <metric.icon className="w-3.5 h-3.5" style={{ color: metric.color }} />
                   <span className="font-semibold text-xs md:text-sm" style={{ color: colors.text }}>{metric.value}</span>
                 </div>
-                <p className="text-[10px] md:text-xs" style={{ color: colors.textLight }}>{metric.label}</p>
+                <p className="text-xs" style={{ color: colors.textLight }}>{metric.label}</p>
               </div>
             ))}
           </div>
 
-          {supplier.sustainabilityScore >= 90 && (
+          {/* "Top 10%" badge for scores >= 90. If only the row neighbour has it, an invisible
+              copy (desktop only) keeps the bottom metrics aligned. */}
+          {(isTopScore || reserveTopBadge) && (
             <div 
-              className="mt-3 rounded-lg p-2 flex items-center gap-2"
+              className={`mt-3 rounded-lg p-2 items-center gap-2 ${isTopScore ? 'flex' : 'hidden md:flex invisible'}`}
               style={{ backgroundColor: `${colors.primary}08`, border: `1px solid ${colors.primary}20` }}
+              aria-hidden={isTopScore ? undefined : true}
             >
-              <ThumbsUp className="w-3.5 h-3.5" style={{ color: colors.primary }} />
-              <span className="text-[10px] md:text-xs font-medium" style={{ color: colors.primary }}>
+              <ThumbsUp className="w-3.5 h-3.5" style={{ color: colors.primary }} aria-hidden="true" />
+              <span className="text-xs font-medium" style={{ color: colors.primary }}>
                 Top 10% sustainability score
               </span>
             </div>
@@ -1000,8 +1026,8 @@ const App = () => {
                   {supplier.city}, {supplier.country}
                 </p>
               </div>
-              <button onClick={onClose} className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors">
-                <X className="w-5 h-5" />
+              <button onClick={onClose} aria-label="Close supplier details" className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors focus-visible:outline-white">
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -1155,6 +1181,8 @@ const App = () => {
               </button>
               <button 
                 onClick={() => setFavorites(prev => prev.includes(supplier.id) ? prev.filter(f => f !== supplier.id) : [...prev, supplier.id])}
+                aria-label={favorites.includes(supplier.id) ? 'Remove from favorites' : 'Add to favorites'}
+                aria-pressed={favorites.includes(supplier.id)}
                 className={`px-5 py-3.5 border-2 rounded-xl transition-colors ${
                   favorites.includes(supplier.id) ? 'bg-rose-50 border-rose-200' : ''
                 }`}
@@ -1279,12 +1307,12 @@ const App = () => {
           <h3 className="font-semibold text-base md:text-lg mb-4" style={{ color: colors.text }}>CO₂ Reduction Trend</h3>
           <div className="h-44 md:h-52 flex items-end justify-between gap-1.5">
             {['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'].map((m, i) => (
-              <div key={m} className="flex-1 flex flex-col items-center">
+              <div key={i} className="flex-1 h-full flex flex-col items-center justify-end">
                 <div 
                   className="w-full rounded-t transition-all hover:opacity-80"
                   style={{ height: `${20 + Math.random() * 80}%`, backgroundColor: colors.primary }}
                 ></div>
-                <span className="text-[10px] md:text-xs mt-2 font-medium" style={{ color: colors.textLight }}>{m}</span>
+                <span className="text-xs mt-2 font-medium" style={{ color: colors.textLight }}>{m}</span>
               </div>
             ))}
           </div>
@@ -1359,7 +1387,7 @@ const App = () => {
                 {compareSuppliers.map(s => (
                   <th key={s.id} className="text-center px-4 py-4">
                     <div className="font-semibold text-xs md:text-sm" style={{ color: colors.text }}>{s.name}</div>
-                    <div className="text-[10px] md:text-sm" style={{ color: colors.textLight }}>{s.country}</div>
+                    <div className="text-xs md:text-sm" style={{ color: colors.textLight }}>{s.country}</div>
                     <button 
                       onClick={() => setCompareSuppliers(prev => prev.filter(sup => sup.id !== s.id))} 
                       className="text-rose-500 text-xs font-medium mt-1 hover:underline"
@@ -1458,8 +1486,12 @@ const App = () => {
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
-              {filteredSuppliers.map(supplier => (
-                <SupplierCard key={supplier.id} supplier={supplier} />
+              {filteredSuppliers.map((supplier, i) => (
+                <SupplierCard
+                  key={supplier.id}
+                  supplier={supplier}
+                  rowMate={filteredSuppliers[i % 2 === 0 ? i + 1 : i - 1]}
+                />
               ))}
             </div>
           </div>
