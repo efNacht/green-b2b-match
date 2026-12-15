@@ -101,15 +101,15 @@ export default function ImpactView({ partnerships, notify, go, openSupplier }) {
           </p>
           <ul className="mt-4 space-y-2.5">
             {certCounts.map(({ c, n }) => (
-              <li key={c} className="grid grid-cols-[minmax(0,140px)_1fr_28px] items-center gap-3 md:grid-cols-[minmax(0,220px)_1fr_28px]">
+              <li key={c} className="grid grid-cols-[minmax(0,1fr)_72px_24px] items-center gap-3 sm:grid-cols-[minmax(0,280px)_1fr_28px]">
                 <span className="flex min-w-0 items-center gap-2 text-base text-ink">
                   <span className="cert-tile w-11 shrink-0" aria-hidden="true">
                     {CERTIFICATIONS[c].code}
                   </span>
-                  <span className="truncate">{c}</span>
+                  <span className="truncate" title={CERTIFICATIONS[c].name}>{CERTIFICATIONS[c].name}</span>
                 </span>
                 <span className="h-2 rounded-r-sm bg-line/60" aria-hidden="true">
-                  <span className="block h-full rounded-r-sm bg-accent" style={{ width: `${(n / SUPPLIERS.length) * 100}%` }} />
+                  <span className="block h-full rounded-r-sm bg-ink-3" style={{ width: `${(n / SUPPLIERS.length) * 100}%` }} />
                 </span>
                 <span className="num text-right text-base font-medium text-ink">{n}</span>
               </li>

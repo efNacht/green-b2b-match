@@ -4,7 +4,7 @@
 
 export const CERTIFICATIONS = {
   'GOTS': { code: 'GOTS', name: 'Global Organic Textile Standard' },
-  'ISO 14001': { code: 'ISO', name: 'ISO 14001 environmental management' },
+  'ISO 14001': { code: 'ISO', name: 'ISO 14001' },
   'OEKO-TEX': { code: 'OTX', name: 'OEKO-TEX Standard 100' },
   'bluesign': { code: 'BLU', name: 'bluesign approved' },
   'B Corp': { code: 'B', name: 'Certified B Corporation' },

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Handshake, Download, Trash2 } from 'lucide-react';
 import { SUPPLIERS } from '../data.js';
-import { EmptyState, PageHeader, StatStrip, Status, eur, fmt, monthLabel, cn } from '../ui.jsx';
+import { EmptyState, PageHeader, Status, eur, fmt, monthLabel, cn } from '../ui.jsx';
 
 const FILTERS = [
   { id: 'all', label: 'All' },
@@ -29,9 +29,10 @@ export default function PartnershipsView({ partnerships, removePartnership, open
   const rows = filter === 'all' ? all : all.filter(({ p }) => p.status === filter);
 
   const active = partnerships.filter((p) => p.status === 'active');
-  const pending = partnerships.length - active.length;
-  const co2 = partnerships.reduce((a, p) => a + p.co2SavedT, 0);
-  const spend = partnerships.reduce((a, p) => a + p.spendEur, 0);
+  const totals = {
+    co2: rows.reduce((a, { p }) => a + p.co2SavedT, 0),
+    spend: rows.reduce((a, { p }) => a + p.spendEur, 0),
+  };
   const avgRisk = active.length ? Math.round(active.reduce((a, p) => a + p.riskScore, 0) / active.length) : 0;
 
   if (partnerships.length === 0) {
@@ -59,7 +60,7 @@ export default function PartnershipsView({ partnerships, removePartnership, open
     <>
       <PageHeader
         title="Partnerships"
-        meta="Year to date, demo workspace"
+        meta={`${active.length} active · ${partnerships.length - active.length} pending · year to date`}
         actions={
           <button
             type="button"
@@ -75,17 +76,9 @@ export default function PartnershipsView({ partnerships, removePartnership, open
         }
       />
 
-      <StatStrip
-        items={[
-          { label: 'Active', value: active.length },
-          { label: 'Pending', value: pending },
-          { label: 'CO₂ avoided', value: fmt(co2), unit: 't' },
-          { label: 'Spend', value: eur(spend) },
-          { label: 'Avg risk score', value: avgRisk, unit: '/ 100' },
-        ]}
-      />
 
-      <div className="mt-6 mb-3 flex items-center justify-between gap-3">
+
+      <div className="mb-3 flex items-center justify-between gap-3">
         <div role="group" aria-label="Filter by status" className="inline-flex rounded-md border border-line-strong bg-surface p-0.5">
           {FILTERS.map((f) => {
             const count = f.id === 'all' ? all.length : all.filter(({ p }) => p.status === f.id).length;
@@ -166,6 +159,24 @@ export default function PartnershipsView({ partnerships, removePartnership, open
                 </tr>
               ))}
             </tbody>
+            {filter !== 'pending' && (
+              <tfoot>
+                <tr className="border-t border-line-strong bg-sunken font-medium">
+                  <th scope="row" colSpan={3} className="py-2.5 pl-4 pr-3 text-left text-sm font-medium text-ink-2">
+                    Total, {rows.length} {rows.length === 1 ? 'partnership' : 'partnerships'}
+                  </th>
+                  <td className="num py-2.5 pr-3 text-right text-ink">
+                    {fmt(totals.co2)} <span className="font-normal text-ink-3">t</span>
+                  </td>
+                  <td className="num py-2.5 pr-3 text-right text-ink">{eur(totals.spend)}</td>
+                  <td className="num py-2.5 pr-3 text-right text-ink" title="Average risk score of active partners">
+                    <span className="font-normal text-ink-3">avg </span>
+                    {avgRisk}
+                  </td>
+                  <td />
+                </tr>
+              </tfoot>
+            )}
           </table>
         </div>
 
@@ -211,6 +222,14 @@ export default function PartnershipsView({ partnerships, removePartnership, open
               </button>
             </li>
           ))}
+          {filter !== 'pending' && (
+            <li className="num flex justify-between gap-3 bg-sunken px-4 py-2.5 text-sm">
+              <span className="font-medium text-ink-2">Total</span>
+              <span className="text-ink">
+                {fmt(totals.co2)} t · {eur(totals.spend)} · avg risk {avgRisk}
+              </span>
+            </li>
+          )}
         </ul>
         </>
       )}

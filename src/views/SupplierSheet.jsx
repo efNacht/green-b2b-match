@@ -69,15 +69,15 @@ export default function SupplierSheet({
           {/* Header */}
           <div className="flex items-start gap-3 border-b border-line px-5 pb-4 pt-4 md:px-6 md:pt-5">
             <div className="min-w-0 flex-1">
-              <p className="text-sm text-ink-3">
-                {s.industry} · {s.city}, {s.country}
-              </p>
-              <h2 id="sheet-title" className="mt-0.5 text-lg font-semibold leading-snug tracking-[-0.01em] text-ink">
+              <h2 id="sheet-title" className="text-lg font-semibold leading-snug tracking-[-0.01em] text-ink">
                 {s.name}
               </h2>
+              <p className="mt-0.5 text-base text-ink-2">
+                {s.industry} · {s.city}, {s.country}
+              </p>
               <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                 {s.verified ? (
-                  <span className="inline-flex items-center gap-1 font-medium text-accent">
+                  <span className="inline-flex items-center gap-1 font-medium text-ink-2">
                     <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" /> Verified
                   </span>
                 ) : (

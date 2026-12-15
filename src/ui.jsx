@@ -40,7 +40,7 @@ export function CertTiles({ certs, max = certs.length, className }) {
 }
 
 /** Value on a fixed 0..max scale. Same scale wherever the metric appears. */
-export function Bar({ value, max = 100, mark, width = 'w-12', tone = 'accent', label }) {
+export function Bar({ value, max = 100, mark, width = 'w-12', tone = 'ink', label }) {
   const pct = Math.max(0, Math.min(100, (value / max) * 100));
   return (
     <span className={cn('relative inline-block h-1 rounded-full bg-line', width)} aria-hidden={label ? undefined : true} role={label ? 'img' : undefined} aria-label={label}>
@@ -123,24 +123,16 @@ export function PageHeader({ title, meta, actions }) {
   );
 }
 
-/** A row of figures separated by hairlines (not a grid of hero tiles). */
+/** One summary row of figures, read like a report header (not a grid of hero tiles). */
 export function StatStrip({ items }) {
   return (
-    <dl className="panel grid grid-cols-2 md:flex md:divide-x divide-line overflow-hidden">
-      {items.map((it, i) => (
-        <div
-          key={it.label}
-          className={cn(
-            'flex-1 min-w-0 px-4 py-3',
-            i % 2 === 1 && 'border-l border-line md:border-l-0',
-            i >= 2 && 'border-t border-line md:border-t-0',
-            items.length % 2 === 1 && i === items.length - 1 && 'col-span-2'
-          )}
-        >
-          <dt className="label truncate">{it.label}</dt>
-          <dd className="mt-1 flex items-baseline gap-1.5">
-            <span className="num text-xl font-semibold tracking-[-0.01em] text-ink">{it.value}</span>
-            {it.unit && <span className="text-sm text-ink-3">{it.unit}</span>}
+    <dl className="flex flex-wrap gap-x-8 gap-y-3 border-y border-line py-3">
+      {items.map((it) => (
+        <div key={it.label} className="min-w-0">
+          <dt className="label">{it.label}</dt>
+          <dd className="num mt-0.5 text-md font-semibold text-ink">
+            {it.value}
+            {it.unit && <span className="ml-1 text-sm font-normal text-ink-3">{it.unit}</span>}
           </dd>
         </div>
       ))}

@@ -73,6 +73,7 @@ export default function SuppliersView({ query, setQuery, filters, setFilters, so
         onChange={setFilter('cert')}
         all="Any certification"
         options={CERTS}
+        optionLabel={(c) => `${CERTIFICATIONS[c].name} (${CERTIFICATIONS[c].code})`}
       />
       <FilterSelect label="Country" value={filters.country} onChange={setFilter('country')} all="All countries" options={COUNTRIES} />
     </>
@@ -100,7 +101,7 @@ export default function SuppliersView({ query, setQuery, filters, setFilters, so
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search suppliers or materials"
+              placeholder="Search suppliers"
               className="field w-full pl-8 pr-8 h-10 md:h-8"
               autoComplete="off"
               spellCheck="false"
@@ -254,7 +255,7 @@ export default function SuppliersView({ query, setQuery, filters, setFilters, so
                             {s.name}
                           </button>
                           {s.verified && (
-                            <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-accent" aria-label="Verified" role="img" />
+                            <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-ink-3" aria-label="Verified" role="img" />
                           )}
                           {savedIds.includes(s.id) && <Star className="h-3.5 w-3.5 shrink-0 fill-current text-ink-3" aria-label="Saved" role="img" />}
                         </div>
@@ -291,7 +292,7 @@ export default function SuppliersView({ query, setQuery, filters, setFilters, so
                   <button type="button" onClick={() => openSupplier(s.id)} className="min-w-0 flex-1 py-3 pl-4 pr-2 text-left">
                     <span className="flex items-center gap-1.5">
                       <span className="truncate font-medium text-ink">{s.name}</span>
-                      {s.verified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-accent" aria-label="Verified" role="img" />}
+                      {s.verified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-ink-3" aria-label="Verified" role="img" />}
                     </span>
                     <span className="block truncate text-sm text-ink-3">
                       {s.city}, {s.country} · {s.industry}
@@ -302,9 +303,11 @@ export default function SuppliersView({ query, setQuery, filters, setFilters, so
                         {s.co2.toFixed(1)} <span className="text-ink-3">kg CO₂</span>
                       </span>
                       <span>
-                        {s.water} <span className="text-ink-3">L</span>
+                        {s.water} <span className="text-ink-3">L water</span>
                       </span>
-                      <span className="text-ink-3">{leadLabel(s.lead)}</span>
+                      <span>
+                        {leadLabel(s.lead)} <span className="text-ink-3">lead</span>
+                      </span>
                     </span>
                   </button>
                   <label className="flex w-12 shrink-0 cursor-pointer items-center justify-center">
@@ -330,7 +333,7 @@ export default function SuppliersView({ query, setQuery, filters, setFilters, so
   );
 }
 
-function FilterSelect({ label, value, onChange, all, options }) {
+function FilterSelect({ label, value, onChange, all, options, optionLabel = (o) => o }) {
   return (
     <label className="flex flex-col gap-1 md:block">
       <span className="label md:sr-only">{label}</span>
@@ -338,7 +341,7 @@ function FilterSelect({ label, value, onChange, all, options }) {
         <option value="">{all}</option>
         {options.map((o) => (
           <option key={o} value={o}>
-            {o}
+            {optionLabel(o)}
           </option>
         ))}
       </select>

@@ -87,7 +87,7 @@ export default function CompareView({ compareIds, toggleCompare, openSupplier, g
         </p>
       )}
 
-      <div className="panel relative overflow-x-auto">
+      <div className="panel relative hidden overflow-x-auto md:block">
         <table className="w-full min-w-[520px] table-fixed border-collapse text-base">
           <caption className="sr-only">Supplier comparison. The best value in each row is marked “best”.</caption>
           <thead>
@@ -168,6 +168,58 @@ export default function CompareView({ compareIds, toggleCompare, openSupplier, g
           </tbody>
         </table>
       </div>
+      {/* Phones: one block per measure, suppliers side by side under a sticky name row */}
+      <div className="md:hidden">
+        <div className="sticky top-12 z-10 -mx-4 grid gap-2 border-b border-line bg-bg/95 py-2 pl-7 pr-6 backdrop-blur-sm" style={{ gridTemplateColumns: `repeat(${list.length}, minmax(0, 1fr))` }}>
+          {list.map((s) => (
+            <div key={s.id} className="flex min-w-0 items-start gap-0.5">
+              <button type="button" onClick={() => openSupplier(s.id)} className="min-w-0 text-left text-sm font-semibold leading-tight text-ink line-clamp-2">
+                {s.name}
+              </button>
+              <button
+                type="button"
+                onClick={() => toggleCompare(s.id)}
+                className="-mr-1 -mt-1 ml-auto shrink-0 rounded p-1.5 text-ink-3 hover:text-ink"
+                aria-label={`Remove ${s.name} from compare`}
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          ))}
+        </div>
+        <dl className="panel mt-3 divide-y divide-line">
+          {ROWS.map((row, ri) => (
+            <div key={row.label} className="px-3 py-2.5">
+              <dt className="label">{row.label}</dt>
+              <dd className="mt-1 grid gap-2" style={{ gridTemplateColumns: `repeat(${list.length}, minmax(0, 1fr))` }}>
+                {list.map((s) => {
+                  const best = rowWinners[ri].includes(s.id);
+                  return (
+                    <div key={s.id} className={cn('num min-w-0 text-sm', best ? 'font-semibold text-ink' : 'text-ink-2')}>
+                      <span className="sr-only">{s.name}: </span>
+                      <span className="inline-flex flex-wrap items-center gap-1">
+                        {row.show(s)}
+                        {best && (
+                          <span className="inline-flex items-center rounded-sm bg-accent-soft px-0.5 text-accent" title="Best in row">
+                            <Check className="h-3 w-3" aria-hidden="true" />
+                            <span className="sr-only">best</span>
+                          </span>
+                        )}
+                      </span>
+                      {row.bar && (
+                        <span className="mt-1.5 flex" aria-hidden="true">
+                          <Bar value={row.get(s)} max={row.bar.max} width="w-full" tone={best ? 'accent' : 'ink'} />
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
       {list.length === 1 && (
         <p className="mt-3 text-sm text-ink-3">Add one or two more suppliers to see which one leads each row.</p>
       )}
