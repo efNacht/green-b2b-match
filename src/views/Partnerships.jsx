@@ -33,7 +33,7 @@ export default function PartnershipsView({ partnerships, removePartnership, open
     co2: rows.reduce((a, { p }) => a + p.co2SavedT, 0),
     spend: rows.reduce((a, { p }) => a + p.spendEur, 0),
   };
-  const avgRisk = active.length ? Math.round(active.reduce((a, p) => a + p.riskScore, 0) / active.length) : 0;
+  const avgRisk = rows.length ? Math.round(rows.reduce((a, { p }) => a + p.riskScore, 0) / rows.length) : 0;
 
   if (partnerships.length === 0) {
     return (
@@ -169,7 +169,7 @@ export default function PartnershipsView({ partnerships, removePartnership, open
                     {fmt(totals.co2)} <span className="font-normal text-ink-3">t</span>
                   </td>
                   <td className="num py-2.5 pr-3 text-right text-ink">{eur(totals.spend)}</td>
-                  <td className="num py-2.5 pr-3 text-right text-ink" title="Average risk score of active partners">
+                  <td className="num py-2.5 pr-3 text-right text-ink" title="Average risk score of the rows shown">
                     <span className="font-normal text-ink-3">avg </span>
                     {avgRisk}
                   </td>

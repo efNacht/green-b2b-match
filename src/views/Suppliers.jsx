@@ -73,7 +73,8 @@ export default function SuppliersView({ query, setQuery, filters, setFilters, so
         onChange={setFilter('cert')}
         all="Any certification"
         options={CERTS}
-        optionLabel={(c) => `${CERTIFICATIONS[c].name} (${CERTIFICATIONS[c].code})`}
+        optionLabel={(c) => `${CERTIFICATIONS[c].code} · ${CERTIFICATIONS[c].name}`}
+        className="md:w-48"
       />
       <FilterSelect label="Country" value={filters.country} onChange={setFilter('country')} all="All countries" options={COUNTRIES} />
     </>
@@ -333,11 +334,11 @@ export default function SuppliersView({ query, setQuery, filters, setFilters, so
   );
 }
 
-function FilterSelect({ label, value, onChange, all, options, optionLabel = (o) => o }) {
+function FilterSelect({ label, value, onChange, all, options, optionLabel = (o) => o, className }) {
   return (
     <label className="flex flex-col gap-1 md:block">
       <span className="label md:sr-only">{label}</span>
-      <select className={cn('field h-10 md:h-8 md:w-auto', value && 'md:border-accent/60 md:text-ink')} value={value} onChange={onChange}>
+      <select className={cn('field h-10 md:h-8', className || 'md:w-auto', value && 'md:border-accent/60 md:text-ink')} value={value} onChange={onChange}>
         <option value="">{all}</option>
         {options.map((o) => (
           <option key={o} value={o}>
