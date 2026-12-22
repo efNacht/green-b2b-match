@@ -1,77 +1,56 @@
 # Green B2B Match
 
-**Sustainable Business Connection Platform**
+Демо B2B-инструмента для поиска «зелёных» поставщиков: таблица поставщиков с поиском, фильтрами и сортировкой, профиль поставщика, сравнение до трёх поставщиков, партнёрства и отчёт Impact (CO₂, вода, расходы, готовность к CSRD). Сделан для выступления на конференции UN PRME (2024), в декабре 2026 полностью перерисован.
 
-Demo dashboard for the UN PRME Conference presentation.
+Живая версия: https://green-b2b-match.vercel.app (обновится после деплоя ветки).
 
-## 🚀 Quick Deploy to Vercel
+**Это прототип с демо-данными.** Бэкенда нет. Все компании вымышленные, цифры, оценки и партнёрства придуманы и лежат в `src/data.js`. Настоящих брендов-клиентов в данных нет. Названия сертификатов (GOTS, ISO 14001, OEKO-TEX и др.) — реальные стандарты, но вымышленные компании их, конечно, не получали. На каждой странице есть плашка «Demo data».
 
-### Option 1: One-Click Deploy (Easiest)
+## Как выглядит
 
-1. Go to [vercel.com](https://vercel.com)
-2. Sign in with GitHub
-3. Click "Add New Project"
-4. Click "Upload" and drag-drop this entire folder
-5. Click "Deploy"
-6. Done! You'll get a link like: `green-b2b-match.vercel.app`
+Спокойный плотный «рабочий стол» закупщика, а не лендинг:
 
-### Option 2: Via GitHub
+- слева меню (на телефоне — нижние вкладки), сверху плашка «Demo data»;
+- **Suppliers** — таблица: название и место, оценка устойчивости с полоской, CO₂ и вода на единицу, срок поставки, сертификаты в виде маленьких плашек-кодов (как значки на ярлыке одежды). Клик по строке открывает профиль справа (на телефоне — снизу). Галочки слева добавляют в сравнение;
+- **Compare** — до трёх поставщиков рядом, лучшее значение в каждой строке помечено «best», сверху — кто лидирует;
+- **Partnerships** — таблица партнёрств с фильтром по статусу, итоговой строкой, удалением с «Undo» и выгрузкой в CSV;
+- **Impact** — сводка, график CO₂ по месяцам (можно открыть таблицей), готовность к CSRD, самые частые сертификаты, крупнейшие вклады.
 
-1. Create a new repository on GitHub
-2. Upload all these files to the repository
-3. Go to [vercel.com](https://vercel.com)
-4. Click "Import Project"
-5. Select your GitHub repository
-6. Click "Deploy"
+Один шрифт (Geist), цифры моноширинные по ширине, один акцентный цвет (сосновый зелёный) только для выбранного и «своих» данных. Тёмная тема включается сама по настройке системы, анимации отключаются при «уменьшить движение».
 
-## 🛠️ Local Development
+Кнопки, которых в демо нет по сути (Request quote, CSRD report), честно показывают уведомление «недоступно в демо». Пустые состояния есть у поиска без результатов, пустого сравнения, пустых партнёрств и графика без данных.
+
+## Доступность
+
+Семантичная разметка (nav, main, таблицы с заголовками, сортировка через кнопки с `aria-sort`), подписи у кнопок-иконок, профиль — нативный `<dialog>`: закрывается по Esc, фокус не уходит наружу и возвращается на строку. Масштабирование страницы не запрещено, контраст текста не ниже 4.5:1 в обеих темах, текст не мельче 12px.
+
+## Запуск
+
+Нужен Node.js 20.19+ или 22.12+ (этого требует Vite 7).
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
+npm run dev      # dev-сервер, http://localhost:5173
+npm run build    # сборка в dist/
+npm run preview  # посмотреть сборку локально
 ```
 
-## 📁 Project Structure
+Хостинг — Vercel, настройки сборки в `vercel.json`. Вкладки открываются по прямым ссылкам: `/#/compare`, `/#/partnerships`, `/#/impact`.
 
-```
-green-b2b-match/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── App.jsx          # Main dashboard component
-│   ├── main.jsx         # Entry point
-│   └── index.css        # Tailwind styles
-├── index.html
-├── package.json
-├── vite.config.js
-├── tailwind.config.js
-└── postcss.config.js
-```
+## Стек и файлы
 
-## ✨ Features
+- React 18, Vite 7, Tailwind CSS 3, иконки lucide-react, шрифт Geist (`@fontsource-variable/geist`, без Google Fonts).
+- `src/App.jsx` — каркас: меню, плашка демо, маршруты, уведомления.
+- `src/views/` — экраны: `Suppliers`, `SupplierSheet` (профиль), `Compare`, `Partnerships`, `Impact`.
+- `src/ui.jsx` — общие мелочи: плашки сертификатов, полоски, статусы, пустые состояния.
+- `src/data.js` — все демо-данные.
+- `src/index.css` — цвета светлой и тёмной темы, кнопки, поля.
+- `DESIGN.md` — описание дизайн-системы, `PRODUCT.md` — о продукте (на английском, для дизайн-инструментов).
 
-- 🔍 Supplier search with AI suggestions
-- 📊 Sustainability scores & certifications
-- 📈 Impact dashboard (CSRD-ready)
-- 🤝 Partnership tracking
-- ⚖️ Supplier comparison
-- 🎯 Behavioral nudging & social proof
+## Сценарий демо (около 2:30)
 
-## 🎨 Demo Script (2:30)
-
-1. **0:00-0:20**: Show Nudge Banner (social proof)
-2. **0:20-0:50**: Search "organic cotton" + AI suggestion
-3. **0:50-1:10**: Show results with partnership counts
-4. **1:10-1:40**: Click Nordic Sustainable Fibers (score 95)
-5. **1:40-2:00**: Compare Tab with AI recommendation
-6. **2:00-2:30**: Impact Dashboard (CSRD compliance)
-
-## 📧 Contact
-
-Green B2B Match - UN PRME Conference 2024
+1. 0:00–0:20 — таблица поставщиков, плашка «Demo data».
+2. 0:20–0:50 — поиск «recycled cotton», фильтр по сертификату.
+3. 0:50–1:20 — профиль Kallvik Fibre AB: CO₂ и вода против среднего, риски.
+4. 1:20–1:50 — отметить трёх поставщиков, вкладка Compare.
+5. 1:50–2:30 — Partnerships и Impact (CO₂ по месяцам, готовность к CSRD).
